@@ -10,12 +10,19 @@
   поля без миграций, а большой поток отзывов хорошо масштабируется.
 - Связь: отзыв хранит `userId` — id пользователя из PostgreSQL.
 
+## Swagger
+
+После запуска документация доступна по адресу: **http://localhost:3000/api/docs**
+(путь настраивается через `SWAGGER_PATH` в `.env`, JSON-схема — `/api/docs-json`).
+
 ## Запуск
 
 ```bash
-# 1. Поднять базы (значения совпадают с .env)
-docker run --name nest-postgres -e POSTGRES_PASSWORD=secret -e POSTGRES_DB=mydb -p 5432:5432 -d postgres
-docker run --name nest-mongo -p 27017:27017 -d mongo
+# 1. Поднять базы (значения совпадают с .env; порты — 5432 и 27017)
+docker compose up -d
+# или вручную:
+# docker run --name nest-postgres -e POSTGRES_PASSWORD=secret -e POSTGRES_DB=mydb -p 5432:5432 -d postgres
+# docker run --name nest-mongo -p 27017:27017 -d mongo
 
 # 2. Установить зависимости
 npm install

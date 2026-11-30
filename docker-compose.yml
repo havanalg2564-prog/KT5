@@ -1,0 +1,28 @@
+# Локальные базы данных для проекта (PostgreSQL + MongoDB)
+# Запуск:  docker compose up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kt5-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: mydb
+    ports:
+      - "5432:5432"   # порт должен совпадать с POSTGRES_PORT в .env
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  mongo:
+    image: mongo:7
+    container_name: kt5-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017" # порт должен совпадать с MONGODB_URI в .env
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  pg_data:
+  mongo_data:
